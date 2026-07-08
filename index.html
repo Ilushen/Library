@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,60 @@
     <script src="script.js" defer></script>
     <title>Library</title>
 </head>
+
 <body>
-    
+    <dialog id="favDialog">
+        <form>
+            <p>
+                <label>
+                    Title
+                    <input id="title" type="text"  required/>
+                </label>
+            </p>
+            <p>
+                <label>
+                    Author
+                    <input id="author" type="text" required />
+                </label>
+            </p>
+            <p>
+                <label>
+                    Pages
+                    <input id="pages" type="text"  required/>
+                </label>
+            </p>
+            <p>
+                <label>
+                    Read
+                    <input id="read" type="text"  required/>
+                </label>
+            </p>
+            <div>
+                <button id="cancel" value="cancel" formmethod="dialog">Cancel</button>
+                <button id="confirmBtn" value="default">Confirm</button>
+            </div>
+           
+        </form>
+    </dialog>
+    <p>
+        <button id="addBook">Add a Book</button>
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>Title</th>
+                <th>author</th>
+                <th>pages</th>
+                <th>read</th>
+            </tr>
+        </thead>
+
+        <tbody class="tbody">
+
+        </tbody>
+    </table>
+
 </body>
+
 </html>
