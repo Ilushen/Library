@@ -25,7 +25,10 @@ console.log(myLibrary)
 
 function displayBooks(){
 
+    const body = document.querySelector("#container");
     const tableBoody =  document.querySelector(".tbody");
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete Book";
 
     for (let i = 0; i < myLibrary.length; i++){
         const tableRow = document.createElement("tr");
@@ -50,10 +53,14 @@ function displayBooks(){
         read.textContent = myLibrary[i]["read"];
         tableRow.appendChild(read);
 
-
+        const del = document.createElement("td")
+        del.appendChild(deleteButton)
+        tableRow.appendChild(del);
         tableBoody.appendChild(tableRow);
+        
 
     }
+    
 }
 
 displayBooks()
