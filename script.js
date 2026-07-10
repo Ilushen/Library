@@ -1,98 +1,122 @@
 const myLibrary = []
-
-function Book(title,author,pages,read){
-    this.id = crypto.randomUUID();
-    this.title =title;
-    this.author = author;
-    this.pages = pages;
-    this.read =read;
-
-    this.info = function(){
-        console.log(this.title+" by "+this.author+", "+this.pages+" pages,"+this.read);
-    };
-
-}
-
-function addBookToLibrary(title,author,pages,read){
-    book =  new Book(title,author,pages,read);
-    myLibrary.push(book);
-}
-
-//addBookToLibrary("The Hobbit","J.R.R. Tolkien", "295", "not read yet");
-
-
-console.log(myLibrary)
-
-function displayBooks(){
-
-    const body = document.querySelector("#container");
-    const tableBoody =  document.querySelector(".tbody");
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete Book";
-
-    for (let i = 0; i < myLibrary.length; i++){
-        const tableRow = document.createElement("tr");
-
-        const tableID =  document.createElement("td")
-        tableID.textContent = myLibrary[i]["id"];
-        tableRow.appendChild(tableID);
-
-        const title =  document.createElement("td")
-        title.textContent = myLibrary[i]["title"];
-        tableRow.appendChild(title);
-
-        const author =  document.createElement("td")
-        author.textContent = myLibrary[i]["author"];
-        tableRow.appendChild(author);
-
-        const pages =  document.createElement("td")
-        pages.textContent = myLibrary[i]["pages"];
-        tableRow.appendChild(pages);
-
-        const read =  document.createElement("td")
-        read.textContent = myLibrary[i]["read"];
-        tableRow.appendChild(read);
-
-        const del = document.createElement("td")
-        del.appendChild(deleteButton)
-        tableRow.appendChild(del);
-        tableBoody.appendChild(tableRow);
-        
-
-    }
-    
-}
-
-displayBooks()
-
 const addBook = document.getElementById("addBook");
 const favDialog = document.getElementById("favDialog");
 const confirmBtn = document.getElementById("confirmBtn");
 const cancel = document.getElementById("cancel");
-const title = document.getElementById("title");
-const author = document.getElementById("author");
-const pages = document.getElementById("pages");
-const read = document.getElementById("read");
 
-addBook.addEventListener("click", () => {
+
+function Book(title, author, pages, read) {
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+
+    this.info = function () {
+        console.log(this.title + " by " + this.author + ", " + this.pages + " pages," + this.read);
+    };
+
+}
+
+function addBookToLibrary(title, author, pages, read) {
+    book = new Book(title, author, pages, read);
+    myLibrary.push(book);
+}
+
+console.log(myLibrary)
+
+function displayBooks() {
+
+
+    const body = document.querySelector("#container");
+    const tableBoody = document.querySelector(".tbody");
+    while (tableBoody.rows.length > 0) {
+        tableBoody.deleteRow(0); // Remapping shifts the next row to index 0
+    }
+
+    for (let i = 0; i < myLibrary.length; i++) {
+        const tableRow = document.createElement("tr");
+        const tableID = document.createElement("td")
+        tableID.textContent = myLibrary[i]["id"];
+        tableRow.appendChild(tableID);
+
+        const title = document.createElement("td")
+        title.textContent = myLibrary[i]["title"];
+        tableRow.appendChild(title);
+
+        const author = document.createElement("td")
+        author.textContent = myLibrary[i]["author"];
+        tableRow.appendChild(author);
+
+        const pages = document.createElement("td")
+        pages.textContent = myLibrary[i]["pages"];
+        tableRow.appendChild(pages);
+
+        const read = document.createElement("td")
+        read.textContent = myLibrary[i]["read"];
+        tableRow.appendChild(read);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete Book";
+
+        const del = document.createElement("td")
+        deleteButton.setAttribute("id", myLibrary[i]["id"]);
+        del.appendChild(deleteButton);
+        tableRow.appendChild(del);
+        tableBoody.appendChild(tableRow);
+        deletebooks();
+
+
+    }
+
+}
+
+function addBookS() {
+    const title = document.getElementById("title");
+    const author = document.getElementById("author");
+    const pages = document.getElementById("pages");
+    const read = document.getElementById("read");
+    addBookToLibrary(title.value, author.value, pages.value, read.value);
     title.value = "";
     author.value = "";
     pages.value = "";
     read.value = "";
-  favDialog.showModal();
+}
+
+
+addBook.addEventListener("click", () => {
+
+    favDialog.showModal();
 });
 
-confirmBtn.addEventListener("click",() => {
+confirmBtn.addEventListener("click", () => {
     event.preventDefault();
-    addBookToLibrary(title.value,author.value, pages.value, read.value);
-    title.textContent = "";
-    author.textContent = "";
-    pages.textContent = "";
-    read.textContent = "";
+    addBookS();
+    displayBooks();
     favDialog.close();
-    displayBooks()
+
 });
 
 cancel.addEventListener("click", (e) => {
-  favDialog.close();
+    favDialog.close();
 });
+
+function deletebooks() {
+
+    const buttons = document.querySelectorAll("button");
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+
+            for(let i = 0; i < myLibrary.length; i++){
+                if(button.id == myLibrary[i]["id"]){
+                    myLibrary.indexOf(i);
+                    myLibrary.splice(i,1);
+                    displayBooks();
+                }
+            }
+        });
+    });
+
+}
+
