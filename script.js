@@ -18,12 +18,17 @@ function Book(title, author, pages, read) {
 
 }
 
+Book.prototype.readStatus = function () {
+    if (this.read = "Read")
+        this.read = "Not Read"
+    else
+        this.read = "Read"
+};
+
 function addBookToLibrary(title, author, pages, read) {
     book = new Book(title, author, pages, read);
     myLibrary.push(book);
 }
-
-console.log(myLibrary)
 
 function displayBooks() {
 
@@ -59,10 +64,22 @@ function displayBooks() {
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete Book";
 
-        const del = document.createElement("td")
-        deleteButton.setAttribute("id", myLibrary[i]["id"]);
+        const readb = document.createElement("button");
+        readb.textContent = "Read Status";
+
+        const del = document.createElement("td");
+        deleteButton.setAttribute("id", "delete");
+        deleteButton.setAttribute("data-id", myLibrary[i]["id"]);
         del.appendChild(deleteButton);
         tableRow.appendChild(del);
+
+        const readbut = document.createElement("td")
+        readbut.setAttribute("id", "readStatus");
+        readbut.setAttribute("data-id", myLibrary[i]["id"]);
+        readbut.appendChild(readb);
+        tableRow.appendChild(readbut);
+
+
         tableBoody.appendChild(tableRow);
         deletebooks();
 
@@ -108,15 +125,25 @@ function deletebooks() {
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
 
-            for(let i = 0; i < myLibrary.length; i++){
-                if(button.id == myLibrary[i]["id"]){
-                    myLibrary.indexOf(i);
-                    myLibrary.splice(i,1);
-                    displayBooks();
+            for (let i = 0; i < myLibrary.length; i++) {
+                if (button.id == "delete") {
+                    if (button.dataset.id == myLibrary[i]["id"]) {
+                        myLibrary.indexOf(i);
+                        myLibrary.splice(i, 1);
+                        displayBooks();
+                    }
+
+                } else if(button.id == "readStatus"){
+                    if (button.dataset.id == myLibrary[i]["id"]) {
+                        console.log("Here");
+                        //displayBooks();
+                    }
+
                 }
+
+
             }
         });
     });
 
 }
-
