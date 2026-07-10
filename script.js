@@ -19,10 +19,13 @@ function Book(title, author, pages, read) {
 }
 
 Book.prototype.readStatus = function () {
-    if (this.read = "Read")
-        this.read = "Not Read"
+    console.log(this.read);
+    if (this.read == "Read")
+        this.read = "Not Read";
     else
-        this.read = "Read"
+        this.read = "Read";
+    
+    console.log(this.read);
 };
 
 function addBookToLibrary(title, author, pages, read) {
@@ -74,8 +77,8 @@ function displayBooks() {
         tableRow.appendChild(del);
 
         const readbut = document.createElement("td")
-        readbut.setAttribute("id", "readStatus");
-        readbut.setAttribute("data-id", myLibrary[i]["id"]);
+        readb.setAttribute("id", "readStatus");
+        readb.setAttribute("data-id", myLibrary[i]["id"]);
         readbut.appendChild(readb);
         tableRow.appendChild(readbut);
 
@@ -135,8 +138,8 @@ function deletebooks() {
 
                 } else if(button.id == "readStatus"){
                     if (button.dataset.id == myLibrary[i]["id"]) {
-                        console.log("Here");
-                        //displayBooks();
+                        myLibrary[i].readStatus();
+                        displayBooks();
                     }
 
                 }
