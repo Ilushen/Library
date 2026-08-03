@@ -3,6 +3,7 @@ const addBook = document.getElementById("addBook");
 const favDialog = document.getElementById("favDialog");
 const confirmBtn = document.getElementById("confirmBtn");
 const cancel = document.getElementById("cancel");
+let helper = "";
 
 
 function Book(title, author, pages, read) {
@@ -17,15 +18,14 @@ function Book(title, author, pages, read) {
     };
 
 }
-
 Book.prototype.readStatus = function () {
-    console.log(this.read);
+    //console.log(this.read);
     if (this.read == "Read")
         this.read = "Not Read";
     else
         this.read = "Read";
     
-    console.log(this.read);
+    //console.log(this.read);
 };
 
 function addBookToLibrary(title, author, pages, read) {
@@ -34,7 +34,6 @@ function addBookToLibrary(title, author, pages, read) {
 }
 
 function displayBooks() {
-
 
     const body = document.querySelector("#container");
     const tableBoody = document.querySelector(".tbody");
@@ -122,7 +121,7 @@ cancel.addEventListener("click", (e) => {
 });
 
 function deletebooks() {
-
+    
     const buttons = document.querySelectorAll("button");
 
     buttons.forEach((button) => {
@@ -133,20 +132,37 @@ function deletebooks() {
                     if (button.dataset.id == myLibrary[i]["id"]) {
                         myLibrary.indexOf(i);
                         myLibrary.splice(i, 1);
-                        displayBooks();
+                        console.log("Here 1");
+                        break;
+                        
                     }
 
                 } else if(button.id == "readStatus"){
-                    if (button.dataset.id == myLibrary[i]["id"]) {
+                    console.log(helper);
+                    if (helper == button.dataset.id){
+                        helper = "";
+                        break;
+                    }
+                    else if (button.dataset.id == myLibrary[i]["id"]) {
+                        console.log(button.dataset.id);
+                        console.log(myLibrary[i]["id"]);
                         myLibrary[i].readStatus();
-                        displayBooks();
+                        helper = button.dataset.id;
+                        break;
+                        
+                        
                     }
 
                 }
 
 
             }
+            displayBooks();
         });
     });
 
 }
+
+addBookToLibrary("Ualalapi","Paulina Chiziane","300","Read");
+addBookToLibrary("Entre as Memorias Silenciadas","Ungulani Ba kha Khosa","300","Read");
+displayBooks()
