@@ -5,33 +5,30 @@ const confirmBtn = document.getElementById("confirmBtn");
 const cancel = document.getElementById("cancel");
 let helper = "";
 
-
-function Book(title, author, pages, read) {
+class Book{
+   
+    constructor(title, author, pages, read) {
     this.id = crypto.randomUUID();
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
 
-    this.info = function () {
-        console.log(this.title + " by " + this.author + ", " + this.pages + " pages," + this.read);
-    };
+    }
 
-}
-Book.prototype.readStatus = function () {
-    //console.log(this.read);
+    info() {
+        console.log(this.id + "by" + this.title + " by " + this.author + ", " + this.pages + " pages," + this.read);
+    }
+
+    readStatus() {
     if (this.read == "Read")
         this.read = "Not Read";
     else
         this.read = "Read";
-    
-    //console.log(this.read);
-};
-
-function addBookToLibrary(title, author, pages, read) {
-    book = new Book(title, author, pages, read);
-    myLibrary.push(book);
+    };
 }
+
+
 
 function displayBooks() {
 
@@ -91,11 +88,14 @@ function displayBooks() {
 }
 
 function addBookS() {
+    
     const title = document.getElementById("title");
     const author = document.getElementById("author");
     const pages = document.getElementById("pages");
     const read = document.getElementById("read");
-    addBookToLibrary(title.value, author.value, pages.value, read.value);
+
+    let book = new Book(title.value, author.value, pages.value, read.value);
+    myLibrary.push(book);
     title.value = "";
     author.value = "";
     pages.value = "";
@@ -104,7 +104,6 @@ function addBookS() {
 
 
 addBook.addEventListener("click", () => {
-
     favDialog.showModal();
 });
 
@@ -163,6 +162,10 @@ function deletebooks() {
 
 }
 
-addBookToLibrary("Ualalapi","Paulina Chiziane","300","Read");
-addBookToLibrary("Entre as Memorias Silenciadas","Ungulani Ba kha Khosa","300","Read");
-displayBooks()
+const book1 = new Book("Ualalapi","Paulina Chiziane","300","Read");
+book1.info();
+myLibrary.push(book1);
+let book2 = new Book("Entre as Memorias Silenciadas","Ungulani Ba kha Khosa","300","Read");
+myLibrary.push(book2);
+
+displayBooks();
